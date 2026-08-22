@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 75th Birthday, Marla Kay Moore! 👑✨</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fffdf5',
+                            100: '#fef9e7',
+                            200: '#fcf0c3',
+                            300: '#fae395',
+                            400: '#f6d05e',
+                            500: '#e5b32f',
+                            600: '#c59120',
+                            700: '#9e6d19',
+                            800: '#7e541b',
+                            900: '#67441b'
+                        },
+                        roseGold: {
+                            100: '#fae8e5',
+                            200: '#f5d1cb',
+                            300: '#edb1a5',
+                            400: '#e08a79',
+                            500: '#d06956',
+                            600: '#b84e3c',
+                        },
+                        champagne: '#F7E7CE',
+                        burgundy: '#5B1425',
+                        night: '#130e17'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        cursive: ['"Dancing Script"', 'cursive'],
+                        sans: ['"Outfit"', 'sans-serif']
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'float-fast': 'float 3.5s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'sparkle': 'sparkle 1.8s ease-in-out infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'bounce-slight': 'bounceSlight 2s infinite',
+                        'flame-flicker': 'flame 0.6s infinite alternate'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-18px) rotate(2deg)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 25px rgba(229, 179, 47, 0.4), 0 0 50px rgba(208, 105, 86, 0.2)' },
+                            '50%': { boxShadow: '0 0 45px rgba(229, 179, 47, 0.7), 0 0 80px rgba(208, 105, 86, 0.4)' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        },
+                        sparkle: {
+                            '0%, 100%': { opacity: '0.3', transform: 'scale(0.8)' },
+                            '50%': { opacity: '1', transform: 'scale(1.2)' }
+                        },
+                        bounceSlight: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        flame: {
+                            '0%': { transform: 'scale(1) rotate(-2deg)' },
+                            '100%': { transform: 'scale(1.15) rotate(3deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Gradients & Text Effects */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF6D6 0%, #F5C542 30%, #D4AF37 50%, #FFDF73 70%, #AA7C11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .rose-gold-text {
+            background: linear-gradient(135deg, #FFE8E5 0%, #E8A598 40%, #D06956 70%, #F5C6BE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border {
+            border-image: linear-gradient(135deg, #f6d05e, #e08a79, #c59120) 1;
+        }
+
+        .glass-panel {
+            background: rgba(26, 17, 32, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(246, 208, 94, 0.25);
+        }
+
+        .glass-card {
+            background: rgba(42, 26, 52, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(245, 209, 203, 0.2);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(246, 208, 94, 0.6);
+            box-shadow: 0 20px 40px -15px rgba(229, 179, 47, 0.3);
+        }
+
+        /* Star Sparkle Canvas */
+        #starCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating Balloon items */
+        .balloon {
+            position: absolute;
+            animation: floatUp 14s linear infinite;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        /* Flip card styling */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner,
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Candle Flames */
+        .flame {
+            transform-origin: center bottom;
+            animation: flame 0.5s infinite alternate ease-in-out;
+        }
+
+        .candle-smoke {
+            opacity: 0;
+            transform: translateY(0) scale(1);
+            transition: all 1.2s ease-out;
+        }
+
+        .candles-out .flame {
+            display: none;
+        }
+        .candles-out .candle-smoke {
+            opacity: 0.8;
+            transform: translateY(-40px) scale(2);
+        }
+    </style>
+</head>
+<body class="bg-[#0f0913] text-[#fef9e7] font-sans antialiased selection:bg-gold-500 selection:text-night relative min-h-screen overflow-x-hidden">
+
+    <!-- Star & Light Particle Canvas -->
+    <canvas id="starCanvas"></canvas>
+
+    <!-- Floating Background Balloons Container -->
+    <div id="balloonsContainer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Top Music & Sound Floating Controls -->
+    <div class="fixed top-5 right-5 z-50 flex items-center gap-3">
+        <!-- Confetti Cannon Button -->
+        <button id="quickConfettiBtn" onclick="triggerGrandCelebration()" class="flex items-center gap-2 bg-gradient-to-r from-gold-500 to-roseGold-400 hover:from-gold-400 hover:to-roseGold-300 text-night font-bold px-4 py-2.5 rounded-full shadow-lg hover:shadow-gold-500/50 hover:scale-105 transition-all duration-300 cursor-pointer text-sm">
+            <i data-lucide="sparkles" class="w-4 h-4 text-night"></i>
+            <span>Blast Confetti! 🎉</span>
+        </button>
+
+        <!-- Birthday Audio Synthesizer Toggle -->
+        <button id="musicToggleBtn" onclick="toggleBirthdayMusic()" class="flex items-center justify-center w-11 h-11 rounded-full bg-night/80 border border-gold-400/40 text-gold-300 hover:text-gold-100 hover:border-gold-300 shadow-md backdrop-blur-md hover:scale-110 transition-all cursor-pointer group" title="Play / Pause Birthday Melody">
+            <i id="musicIcon" data-lucide="music" class="w-5 h-5 group-hover:animate-bounce"></i>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24">
+
+        <!-- ================= HERO SECTION ================= -->
+        <section class="text-center pt-10 pb-16 relative">
+            <!-- Decorative Crown & Milestone Ribbon -->
+            <div class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full glass-panel border border-gold-400/50 text-gold-300 text-sm font-semibold tracking-widest uppercase mb-6 shadow-inner animate-pulse-glow">
+                <i data-lucide="crown" class="w-4 h-4 text-gold-400"></i>
+                <span>Honoring an Extraordinary Life</span>
+                <i data-lucide="crown" class="w-4 h-4 text-gold-400"></i>
+            </div>
+
+            <!-- Big 75th Badge -->
+            <div class="relative inline-block mb-4">
+                <div class="absolute -inset-6 bg-gradient-to-r from-gold-500/30 via-roseGold-400/30 to-amber-500/30 rounded-full blur-2xl animate-pulse"></div>
+                <div class="relative font-cinzel text-7xl sm:text-8xl md:text-9xl font-black gold-gradient-text drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] tracking-tighter">
+                    75
+                </div>
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-gradient-to-r from-roseGold-500 to-gold-600 text-white font-serif italic text-base sm:text-lg px-6 py-1 rounded-full border border-gold-200/40 shadow-xl tracking-wider">
+                    Years of Radiance & Grace
+                </div>
+            </div>
+
+            <!-- Hero Name & Title -->
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold text-white mt-6 mb-4 tracking-tight">
+                Happy Birthday, <br class="sm:hidden" />
+                <span class="gold-gradient-text font-serif italic drop-shadow-md">Marla Kay Moore!</span>
+            </h1>
+
+            <p class="font-cursive text-3xl sm:text-4xl text-roseGold-300 max-w-2xl mx-auto mt-2 mb-8 leading-relaxed">
+                "To know you is to love you... 75 years of pure beauty, boundless joy, and legendary spirit!"
+            </p>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mt-6">
+                <a href="#tribute" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 via-amber-400 to-roseGold-400 text-night font-bold px-7 py-3.5 rounded-xl shadow-xl hover:shadow-gold-500/40 hover:-translate-y-0.5 transition-all text-base">
+                    <i data-lucide="heart" class="w-5 h-5 text-burgundy fill-burgundy"></i>
+                    <span>Read The Viking Tribute</span>
+                </a>
+                <a href="#cake-section" class="inline-flex items-center gap-2 glass-panel border border-gold-400/40 text-gold-200 hover:text-white hover:border-gold-300 font-semibold px-6 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
+                    <i data-lucide="cake" class="w-5 h-5 text-gold-400"></i>
+                    <span>Blow The 75 Candles</span>
+                </a>
+                <button onclick="revealSecretGift()" class="inline-flex items-center gap-2 glass-panel border border-roseGold-300/40 text-roseGold-200 hover:text-white font-semibold px-6 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
+                    <i data-lucide="gift" class="w-5 h-5 text-roseGold-400 animate-bounce"></i>
+                    <span>Open Special Gift</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= THE SPECIAL TRIBUTE SECTION (HIGHLIGHTED QUOTE) ================= -->
+        <section id="tribute" class="my-16 scroll-mt-20">
+            <div class="relative rounded-3xl p-1 bg-gradient-to-br from-gold-400 via-roseGold-400 to-amber-600 shadow-[0_20px_60px_-15px_rgba(229,179,47,0.35)]">
+                <div class="bg-gradient-to-b from-[#1c1224] via-[#160d1c] to-[#0f0913] rounded-[22px] p-6 sm:p-10 md:p-14 relative overflow-hidden text-center">
+                    
+                    <!-- Background Watermark Shield & Viking Icon -->
+                    <div class="absolute -right-12 -top-12 opacity-5 pointer-events-none">
+                        <i data-lucide="shield" class="w-96 h-96 text-gold-300"></i>
+                    </div>
+
+                    <!-- Header with Viking Crest -->
+                    <div class="flex items-center justify-center gap-3 mb-6">
+                        <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-gold-400"></span>
+                        <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-bold tracking-widest uppercase">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i>
+                            The Official Royal & Viking Proclamation
+                        </div>
+                        <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-gold-400"></span>
+                    </div>
+
+                    <!-- Giant Quote Mark -->
+                    <div class="font-serif text-6xl sm:text-7xl text-gold-400/40 leading-none select-none mb-2">“</div>
+
+                    <!-- The Core Funny & Loving Quote (Grammatically Corrected & Hero Formatted) -->
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <blockquote class="font-serif text-2xl sm:text-3xl md:text-4xl text-white font-bold leading-snug sm:leading-relaxed tracking-wide">
+                            Marla, you are the <span class="gold-gradient-text underline decoration-gold-400/40 underline-offset-8">kindest</span>, the <span class="rose-gold-text underline decoration-roseGold-400/40 underline-offset-8">prettiest</span>, and the <span class="gold-gradient-text underline decoration-gold-400/40 underline-offset-8">most beautiful</span> 
+                            <span class="block mt-3 text-gold-200">
+                                American &bull; Scottish &bull; German &bull; Irish &bull; Swedish
+                            </span>
+                            <span class="inline-block mt-2 px-4 py-1 bg-gradient-to-r from-amber-500/20 via-gold-500/20 to-amber-500/20 rounded-xl border border-gold-400/30 text-gold-300 font-cinzel">
+                                Viking Mom Ever! ⚔️👑
+                            </span>
+                        </blockquote>
+
+                        <!-- The Comedic Love Cry -->
+                        <div class="pt-4">
+                            <p class="font-cursive text-4xl sm:text-5xl md:text-6xl text-roseGold-300 hover:scale-105 transition-transform duration-300 inline-block drop-shadow-[0_5px_15px_rgba(208,105,86,0.5)]">
+                                I love you, womaaaaaaaaaaaaaan! ❤️
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Close Quote Mark -->
+                    <div class="font-serif text-6xl sm:text-7xl text-gold-400/40 leading-none select-none mt-2">”</div>
+
+                    <!-- Heritage Shield Badges -->
+                    <div class="mt-10 pt-8 border-t border-gold-400/20">
+                        <p class="text-xs uppercase tracking-widest text-gold-400/80 font-bold mb-5">
+                            ⚡ Her Royal 5-Star Heritage Formula ⚡
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 max-w-4xl mx-auto">
+                            <!-- American -->
+                            <div class="glass-card p-3.5 rounded-2xl text-center group">
+                                <div class="text-2xl mb-1 group-hover:scale-125 transition-transform">🇺🇸</div>
+                                <div class="text-xs font-bold text-gold-200">American</div>
+                                <div class="text-[11px] text-gray-400">Pure Heart & Soul</div>
+                            </div>
+                            <!-- Scottish -->
+                            <div class="glass-card p-3.5 rounded-2xl text-center group">
+                                <div class="text-2xl mb-1 group-hover:scale-125 transition-transform">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+                                <div class="text-xs font-bold text-gold-200">Scottish</div>
+                                <div class="text-[11px] text-gray-400">Brave & Fiery</div>
+                            </div>
+                            <!-- German -->
+                            <div class="glass-card p-3.5 rounded-2xl text-center group">
+                                <div class="text-2xl mb-1 group-hover:scale-125 transition-transform">🇩🇪</div>
+                                <div class="text-xs font-bold text-gold-200">German</div>
+                                <div class="text-[11px] text-gray-400">Strength & Wisdom</div>
+                            </div>
+                            <!-- Irish -->
+                            <div class="glass-card p-3.5 rounded-2xl text-center group">
+                                <div class="text-2xl mb-1 group-hover:scale-125 transition-transform">🇮🇪</div>
+                                <div class="text-xs font-bold text-gold-200">Irish</div>
+                                <div class="text-[11px] text-gray-400">Charm & Good Luck</div>
+                            </div>
+                            <!-- Swedish Viking -->
+                            <div class="glass-card p-3.5 rounded-2xl text-center col-span-2 sm:col-span-1 group border-gold-400/40 bg-gold-900/20">
+                                <div class="text-2xl mb-1 group-hover:scale-125 transition-transform">🇸🇪 ⚔️</div>
+                                <div class="text-xs font-bold text-gold-300">Swedish Viking</div>
+                                <div class="text-[11px] text-gold-200/80">Fierce & Radiant</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Shout Out Cheer Button -->
+                    <div class="mt-8 flex justify-center">
+                        <button onclick="shoutVikingCheer()" class="inline-flex items-center gap-2 bg-gradient-to-r from-roseGold-500 to-amber-600 hover:from-roseGold-400 hover:to-amber-500 text-white font-bold px-6 py-3 rounded-full shadow-lg hover:shadow-roseGold-500/50 hover:scale-105 transition-all text-sm cursor-pointer">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            <span>Shout It Out Loud! (Sound & Cheers) 📣✨</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 75 YEARS OF EXCELLENCE COUNTER ================= -->
+        <section class="my-16">
+            <div class="text-center mb-10">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-2">
+                    75 Years of <span class="gold-gradient-text">Pure Awesomeness</span>
+                </h2>
+                <p class="text-gray-400 text-sm max-w-xl mx-auto">
+                    Three quarters of a century of bringing light, laughter, warmth, and unparalleled love to the world.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Stat 1 -->
+                <div class="glass-panel p-6 rounded-2xl text-center border-t-2 border-t-gold-400 relative overflow-hidden group">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-black font-cinzel text-gold-300 mb-1" id="counterYears">75</div>
+                    <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-roseGold-300">Years of Grace</div>
+                    <div class="text-[11px] text-gray-400 mt-1">And looking fabulous every day</div>
+                </div>
+                <!-- Stat 2 -->
+                <div class="glass-panel p-6 rounded-2xl text-center border-t-2 border-t-roseGold-400 relative overflow-hidden group">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-black font-cinzel text-roseGold-300 mb-1">900</div>
+                    <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gold-200">Months of Joy</div>
+                    <div class="text-[11px] text-gray-400 mt-1">Filled with warmth and smiles</div>
+                </div>
+                <!-- Stat 3 -->
+                <div class="glass-panel p-6 rounded-2xl text-center border-t-2 border-t-amber-400 relative overflow-hidden group">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-black font-cinzel text-amber-300 mb-1">27,394</div>
+                    <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-roseGold-300">Days of Greatness</div>
+                    <div class="text-[11px] text-gray-400 mt-1">Being a legendary mom</div>
+                </div>
+                <!-- Stat 4 -->
+                <div class="glass-panel p-6 rounded-2xl text-center border-t-2 border-t-gold-300 relative overflow-hidden group">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-black font-cinzel text-gold-400 mb-1">∞</div>
+                    <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gold-200">Infinite Love</div>
+                    <div class="text-[11px] text-gray-400 mt-1">From all of us to you</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= INTERACTIVE 75TH BIRTHDAY CAKE & CANDLES ================= -->
+        <section id="cake-section" class="my-20 scroll-mt-20">
+            <div class="glass-panel rounded-3xl p-6 sm:p-12 border border-gold-400/30 text-center relative overflow-hidden shadow-2xl">
+                
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-roseGold-500/20 text-roseGold-300 text-xs font-bold uppercase tracking-widest mb-4">
+                    <i data-lucide="sparkle" class="w-3.5 h-3.5 text-gold-400 animate-spin-slow"></i>
+                    <span>Interactive Moment</span>
+                </div>
+
+                <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white mb-3">
+                    Make a 75th Birthday Wish! 🎂
+                </h2>
+                <p class="text-gray-300 text-sm sm:text-base max-w-lg mx-auto mb-8">
+                    Close your eyes, think of your sweetest wish for year 75, and click the button or the cake to blow out the candles!
+                </p>
+
+                <!-- The Cake Visual SVG & Elements -->
+                <div class="relative w-full max-w-xs sm:max-w-sm mx-auto my-6 select-none cursor-pointer" id="interactiveCake" onclick="blowOutCandles()">
+                    
+                    <!-- Cake Container -->
+                    <div id="cakeGraphic" class="transition-transform duration-500 hover:scale-105">
+                        <svg viewBox="0 0 300 240" class="w-full h-auto drop-shadow-[0_15px_30px_rgba(0,0,0,0.7)]">
+                            <!-- Cake Plate -->
+                            <ellipse cx="150" cy="220" rx="140" ry="18" fill="#d4af37" opacity="0.6" />
+                            <ellipse cx="150" cy="216" rx="130" ry="14" fill="#fae395" />
+
+                            <!-- Bottom Tier -->
+                            <rect x="50" y="150" width="200" height="60" rx="10" fill="#4a1525" />
+                            <ellipse cx="150" cy="150" rx="100" ry="16" fill="#6d2338" />
+                            <!-- Bottom Tier Frosting Drips -->
+                            <path d="M50,150 Q75,175 100,150 Q125,175 150,150 Q175,175 200,150 Q225,175 250,150 L250,150 L50,150 Z" fill="#f5d1cb" />
+                            <!-- Gold Pearl decorations -->
+                            <circle cx="70" cy="190" r="4" fill="#f6d05e" />
+                            <circle cx="110" cy="195" r="4" fill="#f6d05e" />
+                            <circle cx="150" cy="197" r="4" fill="#f6d05e" />
+                            <circle cx="190" cy="195" r="4" fill="#f6d05e" />
+                            <circle cx="230" cy="190" r="4" fill="#f6d05e" />
+
+                            <!-- Top Tier -->
+                            <rect x="80" y="95" width="140" height="55" rx="8" fill="#d06956" />
+                            <ellipse cx="150" cy="95" rx="70" ry="12" fill="#e8a598" />
+                            <!-- Top Tier Frosting Drips -->
+                            <path d="M80,95 Q100,115 115,95 Q130,115 150,95 Q170,115 185,95 Q200,115 220,95 Z" fill="#fff9eb" />
+
+                            <!-- 75 Number on Cake -->
+                            <text x="150" y="132" font-family="'Cinzel', serif" font-size="24" font-weight="900" fill="#f6d05e" text-anchor="middle">75</text>
+
+                            <!-- Candle 1 (Left) -->
+                            <rect x="120" y="55" width="8" height="40" rx="2" fill="#fae395" />
+                            <path d="M120,62 L128,66 M120,72 L128,76 M120,82 L128,86" stroke="#d06956" stroke-width="2" />
+                            <!-- Wick 1 -->
+                            <line x1="124" y1="55" x2="124" y2="48" stroke="#333" stroke-width="2" />
+                            <!-- Flame 1 -->
+                            <g class="flame" style="transform-origin: 124px 48px;">
+                                <ellipse cx="124" cy="40" rx="6" ry="11" fill="#ffb703" />
+                                <ellipse cx="124" cy="42" rx="3.5" ry="7" fill="#ffe066" />
+                                <circle cx="124" cy="44" r="2" fill="#fff" />
+                            </g>
+                            <!-- Smoke 1 -->
+                            <g class="candle-smoke">
+                                <circle cx="124" cy="35" r="5" fill="#aaa" />
+                                <circle cx="126" cy="20" r="7" fill="#888" />
+                            </g>
+
+                            <!-- Candle 2 (Right) -->
+                            <rect x="172" y="55" width="8" height="40" rx="2" fill="#fae395" />
+                            <path d="M172,62 L180,66 M172,72 L180,76 M172,82 L180,86" stroke="#d06956" stroke-width="2" />
+                            <!-- Wick 2 -->
+                            <line x1="176" y1="55" x2="176" y2="48" stroke="#333" stroke-width="2" />
+                            <!-- Flame 2 -->
+                            <g class="flame" style="transform-origin: 176px 48px;">
+                                <ellipse cx="176" cy="40" rx="6" ry="11" fill="#ffb703" />
+                                <ellipse cx="176" cy="42" rx="3.5" ry="7" fill="#ffe066" />
+                                <circle cx="176" cy="44" r="2" fill="#fff" />
+                            </g>
+                            <!-- Smoke 2 -->
+                            <g class="candle-smoke">
+                                <circle cx="176" cy="35" r="5" fill="#aaa" />
+                                <circle cx="174" cy="20" r="7" fill="#888" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Candle Status Text -->
+                    <div id="candleStatus" class="mt-2 text-xs font-semibold text-gold-300 uppercase tracking-wider animate-bounce-slight">
+                        🔥 Click the cake to blow out candles! 🔥
+                    </div>
+                </div>
+
+                <!-- Action Controls for Cake -->
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+                    <button id="blowCandleBtn" onclick="blowOutCandles()" class="bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-night font-extrabold px-8 py-3 rounded-full shadow-xl hover:shadow-gold-500/50 hover:scale-105 transition-all text-base cursor-pointer">
+                        💨 Blow Out Candles!
+                    </button>
+                    <button id="relightCandlesBtn" onclick="relightCandles()" class="hidden glass-panel border border-gold-400/40 text-gold-300 hover:text-white px-6 py-3 rounded-full transition-all text-sm cursor-pointer">
+                        ✨ Relight Candles
+                    </button>
+                </div>
+
+                <!-- Wish Revealed Notification Banner (Hidden by default) -->
+                <div id="wishRevealedModal" class="hidden mt-8 max-w-xl mx-auto p-6 rounded-2xl bg-gradient-to-r from-gold-500/20 via-roseGold-500/20 to-amber-500/20 border border-gold-400/50 animate-fade-in text-center">
+                    <div class="text-3xl mb-2">🌟✨🎉</div>
+                    <h3 class="font-serif text-2xl font-bold gold-gradient-text mb-2">
+                        May All Your 75th Year Wishes Come True!
+                    </h3>
+                    <p class="text-gray-200 text-sm italic">
+                        "Health, boundless happiness, laughter with loved ones, delicious feasts, and many more joyful years ahead for our favorite Viking Mom!"
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= MEMORY & ADMIRATION FLIP CARDS ================= -->
+        <section class="my-20">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold-500/10 text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Tribute to Marla</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
+                    Why Marla Is <span class="rose-gold-text">One In A Billion</span>
+                </h2>
+                <p class="text-gray-400 text-sm max-w-lg mx-auto">
+                    Hover or tap each golden card to reveal the heartfelt reasons we treasure you so much!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Card 1: Viking Resilience -->
+                <div class="flip-card h-72 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner relative w-full h-full text-center">
+                        <!-- Front -->
+                        <div class="flip-card-front absolute inset-0 glass-panel rounded-2xl p-6 flex flex-col items-center justify-center border border-gold-400/30">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 flex items-center justify-center text-night shadow-lg mb-4">
+                                <i data-lucide="shield" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-2">Viking Strength</h3>
+                            <p class="text-xs text-gray-400">Fierce, resilient, and graceful through every storm.</p>
+                            <span class="text-[11px] text-gold-400 mt-4 underline decoration-dotted">Flip to read &rarr;</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back absolute inset-0 bg-gradient-to-br from-[#2a142e] to-[#1a0c1e] rounded-2xl p-6 flex flex-col items-center justify-center border border-gold-400/60 shadow-xl">
+                            <div class="text-3xl mb-2">⚔️🛡️</div>
+                            <h4 class="font-serif font-bold text-gold-300 text-lg mb-2">Unshakable Courage</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Your Scottish & Viking ancestry shines through your unwavering determination, endless energy, and protective heart for family!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Prettiest & Most Beautiful -->
+                <div class="flip-card h-72 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner relative w-full h-full text-center">
+                        <!-- Front -->
+                        <div class="flip-card-front absolute inset-0 glass-panel rounded-2xl p-6 flex flex-col items-center justify-center border border-roseGold-400/30">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-roseGold-400 to-roseGold-600 flex items-center justify-center text-white shadow-lg mb-4">
+                                <i data-lucide="sparkles" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-2">Timeless Beauty</h3>
+                            <p class="text-xs text-gray-400">Radiant at 75, turning heads and lighting up rooms.</p>
+                            <span class="text-[11px] text-roseGold-300 mt-4 underline decoration-dotted">Flip to read &rarr;</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back absolute inset-0 bg-gradient-to-br from-[#331422] to-[#1e0a15] rounded-2xl p-6 flex flex-col items-center justify-center border border-roseGold-400/60 shadow-xl">
+                            <div class="text-3xl mb-2">🌸✨</div>
+                            <h4 class="font-serif font-bold text-roseGold-300 text-lg mb-2">Evergreen Elegance</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Truly the prettiest mom ever! Your genuine smile, sparkling eyes, and warm energy make everyone around you feel cherished.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Kindest Heart -->
+                <div class="flip-card h-72 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner relative w-full h-full text-center">
+                        <!-- Front -->
+                        <div class="flip-card-front absolute inset-0 glass-panel rounded-2xl p-6 flex flex-col items-center justify-center border border-gold-400/30">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-gold-600 flex items-center justify-center text-night shadow-lg mb-4">
+                                <i data-lucide="heart-handshake" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-2">The Kindest Soul</h3>
+                            <p class="text-xs text-gray-400">Always generous, nurturing, and full of empathy.</p>
+                            <span class="text-[11px] text-gold-400 mt-4 underline decoration-dotted">Flip to read &rarr;</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back absolute inset-0 bg-gradient-to-br from-[#2a1c12] to-[#160d09] rounded-2xl p-6 flex flex-col items-center justify-center border border-gold-400/60 shadow-xl">
+                            <div class="text-3xl mb-2">💛🕊️</div>
+                            <h4 class="font-serif font-bold text-gold-300 text-lg mb-2">A Heart of Gold</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                You give without expecting anything in return. Your hugs heal, your advice guides, and your kindness inspires us every day.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Queen of the Clan -->
+                <div class="flip-card h-72 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner relative w-full h-full text-center">
+                        <!-- Front -->
+                        <div class="flip-card-front absolute inset-0 glass-panel rounded-2xl p-6 flex flex-col items-center justify-center border border-amber-400/30">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-300 to-amber-500 flex items-center justify-center text-night shadow-lg mb-4">
+                                <i data-lucide="crown" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-2">Queen of the Clan</h3>
+                            <p class="text-xs text-gray-400">The heart, center, and cornerstone of the family.</p>
+                            <span class="text-[11px] text-gold-400 mt-4 underline decoration-dotted">Flip to read &rarr;</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back absolute inset-0 bg-gradient-to-br from-[#291730] to-[#130b17] rounded-2xl p-6 flex flex-col items-center justify-center border border-amber-400/60 shadow-xl">
+                            <div class="text-3xl mb-2">👑🥂</div>
+                            <h4 class="font-serif font-bold text-gold-300 text-lg mb-2">Forever Our Queen</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Here’s to 75 incredible years of reigning with love, laughter, wisdom, and unmatched fabulousness! Long live Queen Marla!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- ================= SECRET GIFT POPUP MODAL ================= -->
+        <div id="giftModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+            <div class="relative max-w-lg w-full bg-gradient-to-b from-[#24132b] via-[#1a0d1e] to-[#0f0913] rounded-3xl p-8 border-2 border-gold-400 shadow-[0_0_80px_rgba(229,179,47,0.4)] text-center animate-bounce-slight">
+                <!-- Close button -->
+                <button onclick="closeSecretGift()" class="absolute top-4 right-4 text-gray-400 hover:text-white bg-white/10 rounded-full p-2 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-gold-400 to-roseGold-400 flex items-center justify-center text-night shadow-xl">
+                    <i data-lucide="award" class="w-10 h-10"></i>
+                </div>
+
+                <div class="inline-block px-4 py-1 rounded-full bg-gold-400/20 text-gold-300 text-xs font-bold uppercase tracking-widest mb-3">
+                    Official 75th Milestone Award
+                </div>
+
+                <h3 class="font-serif text-3xl font-bold text-white mb-2">
+                    Certificate of Legendary Motherhood
+                </h3>
+                <p class="font-cursive text-2xl text-roseGold-300 mb-6">
+                    Awarded with All Our Love to Marla Kay Moore
+                </p>
+
+                <div class="glass-panel p-5 rounded-2xl border border-gold-400/30 text-left space-y-2.5 text-xs text-gray-200 mb-6">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                        <span><strong>Official Title:</strong> Supreme Viking Matriarch & Queen of Kindness</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                        <span><strong>Heritage Status:</strong> 100% Certified American-Scottish-German-Irish-Swedish Royalty</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                        <span><strong>Milestone:</strong> 75 Years of Unconditional Love & Pure Awesomeness</span>
+                    </div>
+                </div>
+
+                <button onclick="triggerGrandCelebration(); closeSecretGift();" class="w-full bg-gradient-to-r from-gold-500 via-amber-400 to-roseGold-400 text-night font-bold py-3.5 rounded-xl shadow-lg hover:scale-105 transition-all text-sm cursor-pointer">
+                    Accept With Royal Honors & Confetti! 🥂🎉
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="mt-24 pt-12 border-t border-gold-400/20 text-center">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <i data-lucide="crown" class="w-5 h-5 text-gold-400"></i>
+                <span class="font-serif text-xl font-bold gold-gradient-text">Marla Kay Moore &bull; 75th Birthday Celebration</span>
+                <i data-lucide="crown" class="w-5 h-5 text-gold-400"></i>
+            </div>
+            <p class="font-cursive text-2xl text-roseGold-300 mb-6">
+                "I love you, womaaaaaaaaaaaaaan!"
+            </p>
+            <div class="text-xs text-gray-500">
+                Crafted with endless love, laughter, and celebration &bull; Cheers to 75 Golden Years! ✨
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Script Logic for Animations, Confetti, Web Audio Synth, & Interactivity -->
+    <script>
+        // Initialize Lucide Icons
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initStarCanvas();
+            spawnFloatingBalloons();
+        });
+
+        /* ================= Web Audio API Synthesizer for Birthday Melody ================= */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimeout = null;
+
+        // Notes frequencies for Happy Birthday song
+        const NOTES = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+        };
+
+        const birthdayScore = [
+            { note: 'G4', dur: 0.35 }, { note: 'G4', dur: 0.15 }, { note: 'A4', dur: 0.5 }, { note: 'G4', dur: 0.5 }, { note: 'C5', dur: 0.5 }, { note: 'B4', dur: 1.0 },
+            { note: 'G4', dur: 0.35 }, { note: 'G4', dur: 0.15 }, { note: 'A4', dur: 0.5 }, { note: 'G4', dur: 0.5 }, { note: 'D5', dur: 0.5 }, { note: 'C5', dur: 1.0 },
+            { note: 'G4', dur: 0.35 }, { note: 'G4', dur: 0.15 }, { note: 'G5', dur: 0.5 }, { note: 'E5', dur: 0.5 }, { note: 'C5', dur: 0.5 }, { note: 'B4', dur: 0.5 }, { note: 'A4', dur: 0.8 },
+            { note: 'F5', dur: 0.35 }, { note: 'F5', dur: 0.15 }, { note: 'E5', dur: 0.5 }, { note: 'C5', dur: 0.5 }, { note: 'D5', dur: 0.5 }, { note: 'C5', dur: 1.2 }
+        ];
+
+        function playChime(freq, duration, startTime) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            // Warm music box / chime timbre
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            // Smooth envelope
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.25, startTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.1);
+        }
+
+        function playHappyBirthdayLoop() {
+            if (!isMusicPlaying) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            let currentTime = audioCtx.currentTime + 0.1;
+            let totalDuration = 0;
+
+            birthdayScore.forEach(item => {
+                playChime(NOTES[item.note], item.dur * 0.9, currentTime);
+                currentTime += item.dur * 0.75;
+                totalDuration += item.dur * 0.75;
+            });
+
+            melodyTimeout = setTimeout(() => {
+                if (isMusicPlaying) playHappyBirthdayLoop();
+            }, totalDuration * 1000 + 1200);
+        }
+
+        function toggleBirthdayMusic() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const icon = document.getElementById('musicIcon');
+            const btn = document.getElementById('musicToggleBtn');
+
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                btn.classList.add('bg-gold-500', 'text-night', 'shadow-gold-500/50');
+                btn.classList.remove('bg-night/80', 'text-gold-300');
+                playHappyBirthdayLoop();
+                triggerGrandCelebration();
+            } else {
+                isMusicPlaying = false;
+                btn.classList.remove('bg-gold-500', 'text-night', 'shadow-gold-500/50');
+                btn.classList.add('bg-night/80', 'text-gold-300');
+                if (melodyTimeout) clearTimeout(melodyTimeout);
+            }
+        }
+
+        /* ================= Sound Effects (Fanfare & Cheers) ================= */
+        function playCheerChimes() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const chords = [
+                { f: 523.25, t: 0 },    // C5
+                { f: 659.25, t: 0.12 }, // E5
+                { f: 783.99, t: 0.24 }, // G5
+                { f: 1046.50, t: 0.36 } // C6
+            ];
+
+            const now = audioCtx.currentTime;
+            chords.forEach(c => {
+                playChime(c.f, 0.8, now + c.t);
+            });
+        }
+
+        function shoutVikingCheer() {
+            playCheerChimes();
+            triggerGrandCelebration();
+            
+            // Temporary banner shout effect
+            const btn = event.currentTarget;
+            btn.classList.add('scale-110');
+            setTimeout(() => btn.classList.remove('scale-110'), 300);
+        }
+
+        /* ================= Grand Confetti Cannon ================= */
+        function triggerGrandCelebration() {
+            if (typeof confetti === 'function') {
+                // Gold and rose gold palette
+                const colors = ['#f6d05e', '#d06956', '#e8a598', '#fae395', '#ffffff', '#e5b32f'];
+                
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: colors
+                });
+
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 60,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: colors
+                    });
+                    confetti({
+                        particleCount: 60,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: colors
+                    });
+                }, 250);
+            }
+        }
+
+        /* ================= Interactive Cake Candles Blow Out ================= */
+        let candlesBlown = false;
+
+        function blowOutCandles() {
+            if (candlesBlown) return;
+            candlesBlown = true;
+
+            const cakeGraphic = document.getElementById('cakeGraphic');
+            const candleStatus = document.getElementById('candleStatus');
+            const blowBtn = document.getElementById('blowCandleBtn');
+            const relightBtn = document.getElementById('relightCandlesBtn');
+            const wishModal = document.getElementById('wishRevealedModal');
+
+            // Apply blown out state
+            cakeGraphic.classList.add('candles-out');
+            candleStatus.textContent = '✨ Wish Made & Candles Blown! ✨';
+            candleStatus.classList.remove('animate-bounce-slight');
+            candleStatus.classList.add('text-gold-400');
+
+            blowBtn.classList.add('hidden');
+            relightBtn.classList.remove('hidden');
+            wishModal.classList.remove('hidden');
+
+            // Sound + Massive Celebration
+            playCheerChimes();
+            triggerGrandCelebration();
+        }
+
+        function relightCandles() {
+            candlesBlown = false;
+            const cakeGraphic = document.getElementById('cakeGraphic');
+            const candleStatus = document.getElementById('candleStatus');
+            const blowBtn = document.getElementById('blowCandleBtn');
+            const relightBtn = document.getElementById('relightCandlesBtn');
+            const wishModal = document.getElementById('wishRevealedModal');
+
+            cakeGraphic.classList.remove('candles-out');
+            candleStatus.textContent = '🔥 Click the cake to blow out candles! 🔥';
+            candleStatus.classList.add('animate-bounce-slight');
+
+            blowBtn.classList.remove('hidden');
+            relightBtn.classList.add('hidden');
+            wishModal.classList.add('hidden');
+        }
+
+        /* ================= Secret Gift Modal ================= */
+        function revealSecretGift() {
+            const modal = document.getElementById('giftModal');
+            modal.classList.remove('hidden');
+            triggerGrandCelebration();
+            playCheerChimes();
+        }
+
+        function closeSecretGift() {
+            const modal = document.getElementById('giftModal');
+            modal.classList.add('hidden');
+        }
+
+
+
+        /* ================= Background Floating Balloons ================= */
+        function spawnFloatingBalloons() {
+            const container = document.getElementById('balloonsContainer');
+            const balloonColors = [
+                'radial-gradient(circle at 30% 30%, #ffd700, #b8860b)',
+                'radial-gradient(circle at 30% 30%, #f5d1cb, #d06956)',
+                'radial-gradient(circle at 30% 30%, #fae395, #c59120)',
+                'radial-gradient(circle at 30% 30%, #e08a79, #8b2b1b)',
+                'radial-gradient(circle at 30% 30%, #ffe8e5, #e8a598)'
+            ];
+
+            for (let i = 0; i < 9; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                
+                const size = 35 + Math.random() * 25;
+                const left = Math.random() * 95;
+                const delay = Math.random() * 12;
+                const duration = 12 + Math.random() * 8;
+                const bg = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+
+                balloon.style.width = `${size}px`;
+                balloon.style.height = `${size * 1.25}px`;
+                balloon.style.left = `${left}%`;
+                balloon.style.borderRadius = '50% 50% 50% 50% / 40% 40% 60% 60%';
+                balloon.style.background = bg;
+                balloon.style.animationDelay = `${delay}s`;
+                balloon.style.animationDuration = `${duration}s`;
+
+                // String
+                const string = document.createElement('div');
+                string.style.position = 'absolute';
+                string.style.bottom = '-14px';
+                string.style.left = '50%';
+                string.style.width = '1px';
+                string.style.height = '14px';
+                string.style.backgroundColor = 'rgba(255,255,255,0.4)';
+                balloon.appendChild(string);
+
+                container.appendChild(balloon);
+            }
+        }
+
+        /* ================= Background Star Canvas Animation ================= */
+        function initStarCanvas() {
+            const canvas = document.getElementById('starCanvas');
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particles = [];
+            const particleCount = Math.min(50, Math.floor(width / 25));
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.5 + 0.5,
+                    alpha: Math.random() * 0.7 + 0.2,
+                    speed: Math.random() * 0.3 + 0.1,
+                    angle: Math.random() * Math.PI * 2
+                });
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.y -= p.speed;
+                    p.x += Math.sin(p.angle) * 0.2;
+                    p.angle += 0.02;
+
+                    if (p.y < 0) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(246, 208, 94, ${p.alpha})`;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = '#f6d05e';
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(drawParticles);
+            }
+
+            drawParticles();
+        }
+    </script>
+</body>
+</html>
